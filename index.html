@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>RS Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏥 Administrasi Rumah Sakit</h1>
+
+    <div class="form">
+        <input type="text" id="nama" placeholder="Nama Pasien">
+        <input type="number" id="umur" placeholder="Umur">
+        <input type="text" id="penyakit" placeholder="Penyakit">
+        <button onclick="tambah()">Tambah</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Umur</th>
+                <th>Penyakit</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
