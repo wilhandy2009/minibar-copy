@@ -1,35 +1,169 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>RS Admin</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Minibar Cafe - Pembuatan Kopi</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3e2723, #1b0f0a);
+      color: #f5e6d3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: rgba(62,39,35,0.9);
+      border-radius: 25px;
+      padding: 30px;
+      width: 380px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .coffee-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .step {
+      display: none;
+      padding: 15px;
+      border-radius: 15px;
+      margin: 10px 0;
+      background: rgba(255,255,255,0.08);
+      transition: 0.4s;
+    }
+
+    .active {
+      display: block;
+      background: #6d4c41;
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .controls {
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      background: #8d6e63;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #a1887f;
+    }
+
+    .progress {
+      margin-top: 15px;
+      height: 8px;
+      width: 100%;
+      background: #2e1c17;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #d7ccc8;
+      transition: width 0.5s;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🏥 Administrasi Rumah Sakit</h1>
+  <div class="card">
+    <div class="coffee-icon">☕</div>
+    <h1>Minibar Cafe</h1>
+    <p>Simulasi Barista Membuat Kopi</p>
 
-    <div class="form">
-        <input type="text" id="nama" placeholder="Nama Pasien">
-        <input type="number" id="umur" placeholder="Umur">
-        <input type="text" id="penyakit" placeholder="Penyakit">
-        <button onclick="tambah()">Tambah</button>
+    <div class="step active">👋 Selamat datang! Siap membuat kopi</div>
+    <div class="step">🥛 Ambil gelas bersih</div>
+    <div class="step">☕ Masukkan bubuk kopi</div>
+    <div class="step">🍬 Tambahkan gula sesuai selera</div>
+    <div class="step">💧 Tuang air panas perlahan</div>
+    <div class="step">🥄 Aduk hingga merata</div>
+    <div class="step">✅ Kopi siap disajikan ke pelanggan</div>
+
+    <div class="controls">
+      <button onclick="nextStep()">▶ Lanjut</button>
+      <button onclick="resetStep()">⟳ Ulang</button>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Nama</th>
-                <th>Umur</th>
-                <th>Penyakit</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody id="data"></tbody>
-    </table>
-</div>
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
 
-<script src="script.js"></script>
+    <div class="status" id="status">Status: Menunggu...</div>
+  </div>
+
+  <script>
+    let current = 0;
+    const steps = document.querySelectorAll('.step');
+    const bar = document.getElementById('bar');
+    const status = document.getElementById('status');
+
+    function nextStep() {
+      if (current < steps.length - 1) {
+        steps[current].classList.remove('active');
+        current++;
+        steps[current].classList.add('active');
+        update();
+      }
+    }
+
+    function resetStep() {
+      steps[current].classList.remove('active');
+      current = 0;
+      steps[current].classList.add('active');
+      update();
+    }
+
+    function update() {
+      let percent = (current / (steps.length - 1)) * 100;
+      bar.style.width = percent + '%';
+
+      const texts = [
+        'Barista siap...',
+        'Mengambil gelas...',
+        'Menambahkan kopi...',
+        'Menambahkan gula...',
+        'Menuang air panas...',
+        'Mengaduk kopi...',
+        'Kopi siap disajikan!'
+      ];
+
+      status.innerText = 'Status: ' + texts[current];
+    }
+  </script>
+
 </body>
 </html>
